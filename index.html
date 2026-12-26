@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d19"><meta name="description" content="T. S chat — Stay Connected, Stay Legendary.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css"><title>T. S chat</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="brand-mark" aria-label="T. S chat home">T<span>.</span>S</button>
+    <div class="brand-copy"><b>T. S chat</b><small>STAY CONNECTED, STAY LEGENDARY</small></div>
+    <div class="top-actions"><span id="connection" class="status-pill">● OFFLINE</span><button id="installBtn" class="ghost hidden">Install app</button></div>
+  </header>
+
+  <main id="authView" class="auth-wrap">
+    <section class="auth-card neon-border">
+      <div class="logo-large">T<span>.</span>S</div>
+      <h1>Welcome to <em>T. S chat</em></h1>
+      <p class="muted">Your people. Your space. Your conversations.</p>
+      <div class="tabs"><button class="tab active" data-tab="signin">Sign in</button><button class="tab" data-tab="signup">Create account</button></div>
+      <form id="authForm">
+        <label id="usernameLabel" class="hidden">Username<input id="username" minlength="3" maxlength="20" placeholder="e.g. thived21" autocomplete="username"></label>
+        <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+        <button class="primary full" type="submit" id="authSubmit">Sign in</button>
+      </form>
+      <div class="or-divider"><span>OR</span></div>
+      <button class="google-btn full" type="button" id="googleSignIn"><span class="google-g">G</span> Continue with Google</button>
+      <p class="hint">Your email stays private. Friends find you by username.</p>
+      <p id="authNotice" class="notice" role="status"></p>
+    </section>
+  </main>
+
+  <main id="chatView" class="layout hidden">
+    <aside class="sidebar">
+      <div class="side-heading">YOUR SPACE</div>
+      <button class="nav active" data-panel="friends">✦ <span>Friends & chats</span></button>
+      <button class="nav" data-panel="add">＋ <span>Add friends</span></button>
+      <div class="side-heading chats-title">DIRECT MESSAGES</div>
+      <div id="friendList" class="friend-list"><p class="muted small pad">Your friends will appear here.</p></div>
+      <div class="profile-mini">
+        <div class="avatar" id="myAvatar">T</div><div class="profile-text"><b id="myName">Your profile</b><small>● Online</small></div>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+        <button id="signoutBtn" class="icon-btn" title="Sign out">↪</button>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section id="friendsPanel" class="panel">
+        <div class="panel-head"><div><span class="eyebrow">YOUR COMMUNITY</span><h2>Friends & chats</h2></div><button class="primary" data-goto="add">＋ Add friend</button></div>
+        <div class="empty-state"><div class="empty-icon">✉</div><h3>Make your first connection</h3><p>Search for a friend's exact username, send a request, and start chatting after they accept.</p><button class="primary" data-goto="add">Find friends</button></div>
+      </section>
+
+      <section id="addPanel" class="panel hidden">
+        <div class="panel-head"><div><span class="eyebrow">GROW YOUR CIRCLE</span><h2>Add friends</h2></div></div>
+        <div class="search-box"><span>⌕</span><input id="userSearch" placeholder="Search exact username..." maxlength="20"><button class="primary" id="searchBtn">Search</button></div>
+        <p class="muted small">Search by username only. Email addresses and phone numbers are never shown.</p>
+        <div id="searchResults" class="results"></div>
+        <h3 class="section-title">Friend requests</h3><div id="requests" class="results"><p class="muted small">No requests loaded yet.</p></div>
+      </section>
+
+      <section id="chatPanel" class="chat-panel hidden">
+        <div class="chat-head"><button class="back-btn" id="backBtn">‹</button><div class="avatar" id="chatAvatar">?</div><div><b id="chatName">Friend</b><small id="chatStatus">Direct message</small></div></div>
+        <div id="messageList" class="message-list"><div class="chat-welcome"> <div class="logo-large small-logo">T<span>.</span>S</div><b>This is the beginning of your conversation.</b></div></div>
+        <form id="messageForm" class="composer"><input id="messageInput" maxlength="2000" placeholder="Message your friend..." autocomplete="off"><button class="send-btn" aria-label="Send message">➤</button></form>
+        <p class="composer-note">Be kind. Never share passwords, verification codes, or private information.</p>
+      </section>
+
+      <section id="settingsPanel" class="panel hidden">
+        <div class="panel-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Appearance</h2></div></div>
+        <div class="setting-row"><div><b>Neon theme</b><p class="muted small">Choose your red and blue glow.</p></div><div class="swatches"><button class="swatch redblue selected" data-theme="redblue" aria-label="Red and blue"></button><button class="swatch blue" data-theme="blue" aria-label="Blue"></button><button class="swatch purple" data-theme="purple" aria-label="Purple"></button></div></div>
+        <p class="muted small">More profile and theme options can be added later. The red-and-blue neon theme is the default.</p>
+      </section>
+    </section>
+  </main>
+  <footer>✦ T. S chat <span>v1.0 · PRIVATE BY USERNAME</span></footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
